@@ -1,0 +1,109 @@
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+
+const testimonials = [
+  {
+    logo: '/assets/images/PM-1777713645290.PNG',
+    logoAlt: 'Pilot Mentor company logo',
+    clientName: 'Pilot Mentor',
+    quote:
+      'Their editing team understands pacing, storytelling, and audience retention extremely well. Whether it\'s reels or long-form content, every video is crafted to perform while still maintaining a high-end visual quality.',
+  },
+  {
+    logo: '/assets/images/AD__2_-1777713645486.png',
+    logoAlt: 'AIRDECK company logo',
+    clientName: 'AIRDECK',
+    quote:
+      'Working with Liftoff Media completely elevated our content quality. The production, lighting, and editing were all handled at a very high level. The team understands exactly what modern content needs, and the final output always feels premium and engaging.',
+  },
+];
+
+const TestimonialsSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const initGSAP = async () => {
+      const { gsap } = await import('gsap');
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+      gsap.registerPlugin(ScrollTrigger);
+
+      if (sectionRef.current) {
+        gsap.from(sectionRef.current.querySelectorAll('.testimonial-card'), {
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' },
+          y: 60,
+          opacity: 0,
+          stagger: 0.2,
+          duration: 1,
+          ease: 'power3.out',
+        });
+      }
+    };
+    initGSAP();
+  }, []);
+
+  return (
+    <section ref={sectionRef} className="py-24 px-6 md:px-8 bg-background">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="flex items-center gap-4 mb-16">
+          <span className="text-[10px] font-bold tracking-[0.5em] uppercase text-muted-foreground">
+            Client Words
+          </span>
+          <div className="h-[1px] w-16 bg-border" />
+        </div>
+
+        {/* Testimonial cards */}
+        <div className="grid md:grid-cols-2 gap-6 mb-16">
+          {testimonials.map((t) => (
+            <div
+              key={t.clientName}
+              className="testimonial-card opacity-100 bg-card border border-border p-8 md:p-12"
+            >
+              <p className="font-display text-xl md:text-2xl font-light italic text-foreground leading-relaxed mb-10">
+                &ldquo;{t.quote}&rdquo;
+              </p>
+              <div className="flex items-center gap-4 pt-8 border-t border-border">
+                <div className="w-14 h-14 overflow-hidden flex-shrink-0 bg-white/5 flex items-center justify-center p-1">
+                  <Image
+                    src={t.logo}
+                    alt={t.logoAlt}
+                    width={56}
+                    height={56}
+                    className="object-contain grayscale"
+                    unoptimized
+                  />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-foreground uppercase tracking-[0.15em]">
+                    {t.clientName}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div className="border border-border p-10 md:p-16 text-center bg-card">
+          <h3 className="font-display text-3xl md:text-5xl font-light italic text-foreground mb-4">
+            Ready to create something cinematic?
+          </h3>
+          <p className="text-sm text-muted-foreground mb-8 max-w-md mx-auto">
+            Join brands who trust LiftoffMedia with their most important visual stories.
+          </p>
+          <Link
+            href="/book-now"
+            className="inline-block bg-foreground text-background px-12 py-5 text-[11px] font-bold uppercase tracking-[0.3em] hover:bg-accent transition-colors duration-300"
+          >
+            Book Your Session
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default TestimonialsSection;
