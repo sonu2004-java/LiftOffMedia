@@ -36,8 +36,9 @@ const Header: React.FC = () => {
           {/* Left links — desktop */}
          
           <div className="hidden md:flex items-center gap-8 text-[11px] font-semibold tracking-[0.3em] uppercase text-muted-foreground">
-             <span>
-  <img src="/assets/images/flag.png" alt="logo" className="h-9 w-auto" />
+             <span  className=' flex'>
+  <img src="/assets/images/flag.png" alt="indianflag" className="h-9 w-auto" />
+  <img src="/assets/images/canadaflag.png" alt="canadaflag" className="h-9 w-auto" />
               </span>
             <Link href="/" className="nav-link hover:text-foreground transition-colors">Home</Link>
             <Link href="/portfolio" className="nav-link hover:text-foreground transition-colors">Portfolio</Link>
