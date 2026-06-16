@@ -5,9 +5,8 @@ import Link from 'next/link';
 
 interface FormState {
   serviceType: string;
-  packageTier: string;
-  preferredDate: string;
-  preferredTime: string;
+  
+  
   projectDescription: string;
   name: string;
   email: string;
@@ -19,9 +18,8 @@ interface FormState {
 
 const initialForm: FormState = {
   serviceType: '',
-  packageTier: '',
-  preferredDate: '',
-  preferredTime: '',
+  
+  
   projectDescription: '',
   name: '',
   email: '',
@@ -33,34 +31,27 @@ const serviceOptions = [
   { value: 'shooting', label: 'Video Shooting', price: '' },
   { value: 'editing', label: 'Post-Production Editing', price: ' ' },
   { value: 'rental', label: 'Studio Rental', price: ' ' },
-  { value: 'full', label: 'Full Production Package', price: ' ' },
+  { value: 'Other', label: 'Other', price: ' ' },
 ];
 
-const packageOptions = [
-  { value: 'shooting & rental', label: 'shooting & rental' },
-  { value: 'editing', label: 'editing' },
-  { value: 'SMM', label: 'SMM' },
-];
 
-const timeOptions = [
- '10:00 AM', '11:00 AM',
-  '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM',
-];
+
+
 
 const BookingForm: React.FC = () => {
   const [form, setForm] = useState<FormState>(initialForm);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Partial<FormState>>({});
 
-  const selectedService = serviceOptions.find((s) => s.value === form.serviceType);
-  const selectedPackage = packageOptions.find((p) => p.value === form.packageTier);
+  // const selectedService = serviceOptions.find((s) => s.value === form.serviceType);
+  // const selectedPackage = packageOptions.find((p) => p.value === form.packageTier);
 
   const validate = (): boolean => {
     const newErrors: Partial<FormState> = {};
     if (!form.serviceType) newErrors.serviceType = 'Select a service';
     if (!form.name.trim()) newErrors.name = 'Name is required';
     if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) newErrors.email = 'Valid email required';
-    if (!form.preferredDate) newErrors.preferredDate = 'Select a date';
+    // if (!form.preferredDate) newErrors.preferredDate = 'Select a date';
     if (!form.projectDescription.trim()) newErrors.projectDescription = 'Describe your project';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -89,9 +80,9 @@ const BookingForm: React.FC = () => {
 
         // 🔥 EXTRA (you already have these — good upgrade)
         serviceType: form.serviceType,
-        packageTier: form.packageTier,
-        preferredDate: form.preferredDate,
-        preferredTime: form.preferredTime,
+        // packageTier: form.packageTier,
+        // preferredDate: form.preferredDate,
+        // preferredTime: form.preferredTime,
         projectDescription: form.projectDescription,
       }),
     });
@@ -201,7 +192,7 @@ const BookingForm: React.FC = () => {
               </div>
 
               {/* Package */}
-              <div>
+              {/* <div>
                 <label htmlFor="packageTier" className="block text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground mb-4">
                   Package
                 </label>
@@ -217,10 +208,10 @@ const BookingForm: React.FC = () => {
                     <option key={p.value} value={p.value}>{p.label}</option>
                   ))}
                 </select>
-              </div>
+              </div> */}
 
               {/* Date & Time */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {/* <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="preferredDate" className="block text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground mb-4">
                     Preferred Date *
@@ -257,7 +248,7 @@ const BookingForm: React.FC = () => {
                     ))}
                   </select>
                 </div>
-              </div>
+              </div> */}
 
               {/* Project Description */}
               <div>
