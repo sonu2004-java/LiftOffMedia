@@ -11,6 +11,9 @@ import Four from "../../../../public/assets/images/4.jpeg";
 import  Five from "../../../../public/assets/images/5.jpg";
 import  Six from "../../../../public/assets/images/6.jpg";
 import  Seven from "../../../../public/assets/images/7.jpeg";
+import  clara from "../../../../public/assets/images/clara.jpeg";
+import  Deep from "../../../../public/assets/images/Deep.jpeg";
+
 // import  from "../../../../public/assets/images/4.jpeg";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -61,10 +64,17 @@ const initialData: PortfolioData = {
   },
   {
     id: 'l3',
-    title: 'LiftoffMedia — Studio Showreel 2025',
-    description: 'Our signature studio showreel showcasing the full range of production capabilities.',
-    videoUrl: '',
-    thumbnail:"https://img.rocket.new/generatedImages/rocket_gen_img_16e1633a0-1772619080645.png" ,
+    title: 'Parallax Animation Showreel',
+    description: 'This reel showcases our passion for cinematic visual storytelling, combining parallax animation',
+    videoUrl: 'https://www.youtube.com/watch?v=MqcQbPDDA6I',
+    thumbnail: clara.src ,
+    thumbnailAlt: 'Nighttime cityscape with atmospheric lighting'
+  },{
+    id: 'l4',
+    title: ' our client ',
+    description: 'My Journey Through 30 Yrs of Hospitality, Finance & Media | Lessons That Changed My Life',
+    videoUrl: 'https://www.youtube.com/watch?v=X45mg0ylebE',
+    thumbnail:Deep.src ,
     thumbnailAlt: 'Nighttime cityscape with atmospheric lighting'
   }],
 
@@ -100,14 +110,7 @@ const initialData: PortfolioData = {
     videoUrl: 'https://www.youtube.com/shorts/BxWhEHQkpkw',
     thumbnail: Seven.src,
     thumbnailAlt: 'Professional film studio interior with lighting rigs'
-  },
-{
-    id: 'p5',
-    title: 'Liftoff Studio Tour',
-    description: 'Liftoff Studio Tour.',
-    videoUrl: 'https://www.youtube.com/shorts/L0vAp54WI-0',
-    thumbnail: Six.src,
-    thumbnailAlt: 'Healthcare professional in modern clinic environment'
+
   }],
 
   studioVideo: {
