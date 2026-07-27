@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 
-type ServiceTab = 'monthly' | 'studio' | 'editing';
+type ServiceTab = 'monthly' | 'studio' | 'editing' | 'cad' | 'usd';
 
 /* ---------- Palette (from LiftOff Media Rate Card 2026) ---------- */
 const G = {
@@ -161,10 +161,152 @@ const editingCards = [
   },
 ];
 
+/* ---------- International Rate Card 2026 (CAD / USD) ---------- */
+
+interface IntlCard {
+  number: string;
+  title: string;
+  subtitle?: string;
+  price?: string;
+  priceSuffix?: string;
+  lines?: { label: string; value: string }[];
+  includes?: string[];
+  deliverables?: string[];
+  note?: string;
+}
+
+const internationalCAD: IntlCard[] = [
+  {
+    number: '01',
+    title: 'Video Editing',
+    subtitle: 'Professional Editing · Color Grading · Audio Cleanup · AI Enhancement · Captions · Thumbnail',
+    lines: [
+      { label: '6 Reels / Shorts', value: 'CAD $140' },
+      { label: 'YouTube Video (up to 20 min)', value: 'CAD $60' },
+      { label: 'Every additional 10 minutes', value: '+CAD $22' },
+    ],
+    note: 'Footage may be supplied by the client or filmed by Liftoff Media.',
+  },
+  {
+    number: '02',
+    title: 'AI Video Production',
+    subtitle: 'AI Avatar · AI Voice · AI Visuals — No Camera Required',
+    lines: [
+      { label: '4 AI Reels / Shorts', value: 'CAD $140' },
+      { label: 'AI YouTube Video (up to 30 min)', value: 'CAD $140' },
+    ],
+    note: 'Created using licensed premium AI platforms only.',
+  },
+  {
+    number: '03',
+    title: 'Social Media Management',
+    price: 'CAD $340',
+    priceSuffix: '/ month',
+    includes: [
+      'Monthly Content Strategy',
+      'Content Calendar',
+      'Script Writing',
+      'Professional Captions',
+      'Thumbnail Design',
+      'Publishing & Scheduling',
+      'Monthly Performance Review',
+    ],
+    deliverables: [
+      'Up to 20 Photo Posts / Stories',
+      '10 Reels / Shorts',
+      '2 YouTube Videos',
+      'Community Support',
+      'Ad Spend Not Included',
+    ],
+  },
+  {
+    number: '04',
+    title: 'Business Website',
+    subtitle: 'Starting from',
+    price: 'CAD $390',
+    priceSuffix: '',
+    includes: [
+      'Up to 15 Pages',
+      'Premium Responsive Design',
+      'Hosting (1 Year)',
+      'Domain (1 Year)',
+      'SSL Certificate',
+      'Basic SEO Setup',
+      'One-Year Maintenance',
+      'Launch Ready',
+    ],
+  },
+];
+
+const internationalUSD: IntlCard[] = [
+  {
+    number: '01',
+    title: 'Video Editing',
+    subtitle: 'Professional Editing · Color Grading · Audio Cleanup · AI Enhancement · Captions · Thumbnail',
+    lines: [
+      { label: '6 Reels / Shorts', value: 'USD $102' },
+      { label: 'YouTube Video (up to 20 min)', value: 'USD $44' },
+      { label: 'Every additional 10 minutes', value: '+USD $16' },
+    ],
+    note: 'Footage may be supplied by the client or filmed by Liftoff Media.',
+  },
+  {
+    number: '02',
+    title: 'AI Video Production',
+    subtitle: 'AI Avatar · AI Voice · AI Visuals — No Camera Required',
+    lines: [
+      { label: '4 AI Reels / Shorts', value: 'USD $102' },
+      { label: 'AI YouTube Video (up to 30 min)', value: 'USD $102' },
+    ],
+    note: 'Created using licensed premium AI platforms only.',
+  },
+  {
+    number: '03',
+    title: 'Social Media Management',
+    price: 'USD $249',
+    priceSuffix: '/ month',
+    includes: [
+      'Monthly Content Strategy',
+      'Content Calendar',
+      'Script Writing',
+      'Professional Captions',
+      'Thumbnail Design',
+      'Publishing & Scheduling',
+      'Monthly Performance Review',
+    ],
+    deliverables: [
+      'Up to 20 Photo Posts / Stories',
+      '10 Reels / Shorts',
+      '2 YouTube Videos',
+      'Community Support',
+      'Ad Spend Not Included',
+    ],
+  },
+  {
+    number: '04',
+    title: 'Business Website',
+    subtitle: 'Starting from',
+    price: 'USD $285',
+    priceSuffix: '',
+    includes: [
+      'Up to 15 Pages',
+      'Premium Responsive Design',
+      'Hosting (1 Year)',
+      'Domain (1 Year)',
+      'SSL Certificate',
+      'Basic SEO Setup',
+      'One-Year Maintenance',
+      'Launch Ready',
+    ],
+  },
+];
+
 const tabs: { id: ServiceTab; number: string; label: string }[] = [
   { id: 'monthly', number: '01', label: 'Monthly Packages' },
   { id: 'studio', number: '02', label: 'Studio & Crew' },
   { id: 'editing', number: '03', label: 'Editing, AI & Digital' },
+  { id: 'cad', number: '04', label: 'International (CAD)' },
+  { id: 'usd', number: '05', label: 'International (USD)' },
 ];
 
 /* ---------- Small building blocks ---------- */
@@ -179,6 +321,137 @@ const FeatureRow: React.FC<{ text: string }> = ({ text }) => (
     </span>
     <span className="text-[13px] text-white/80">{text}</span>
   </li>
+);
+
+const IntlPricingGrid: React.FC<{
+  cards: IntlCard[];
+  currencyLabel: string;
+  taxLabel: string;
+}> = ({ cards, currencyLabel, taxLabel }) => (
+  <div>
+    {/* Banner */}
+    <div
+      className="mb-8 flex items-center justify-between gap-4 px-6 py-4 rounded-xl"
+      style={{ backgroundColor: `${G.deep}55`, border: `1px solid ${G.a5}66` }}
+    >
+      <span style={{ color: G.bright }} className="font-medium text-sm">
+        International Rate Card · 2026
+      </span>
+      <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">
+        {currencyLabel}
+      </span>
+    </div>
+
+    <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+      {cards.map((card) => (
+        <div
+          key={card.number}
+          className="flex flex-col p-6 rounded-xl"
+          style={{ backgroundColor: '#0D1210', border: '1px solid rgba(255,255,255,0.08)' }}
+        >
+          <div className="flex items-center gap-3 mb-3">
+            <span
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold"
+              style={{ border: `1px solid ${G.bright}`, color: G.bright }}
+            >
+              {card.number}
+            </span>
+            <h3 className="text-base font-bold text-white leading-tight">{card.title}</h3>
+          </div>
+
+          {card.subtitle && !card.price && (
+            <p className="text-[11px] text-white/40 mb-4">{card.subtitle}</p>
+          )}
+
+          {card.price && (
+            <div className="mb-4">
+              {card.subtitle && (
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-1">
+                  {card.subtitle}
+                </p>
+              )}
+              <div className="flex items-baseline gap-1">
+                <span className="text-2xl font-bold" style={{ color: G.bright }}>
+                  {card.price}
+                </span>
+                {card.priceSuffix && (
+                  <span className="text-xs text-white/40 font-medium">{card.priceSuffix}</span>
+                )}
+              </div>
+            </div>
+          )}
+
+          {card.lines && (
+            <div className="divide-y divide-white/10 mb-2">
+              {card.lines.map((l) => (
+                <div key={l.label} className="flex items-center justify-between gap-3 py-2.5">
+                  <span className="text-[12px] text-white/70">{l.label}</span>
+                  <span className="text-[13px] font-bold text-white shrink-0">{l.value}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {card.includes && (
+            <div className="mb-3">
+              <p className="text-[10px] font-bold uppercase tracking-[0.25em] mb-2" style={{ color: G.bright }}>
+                Includes
+              </p>
+              <ul>
+                {card.includes.map((item) => (
+                  <li key={item} className="flex items-start gap-2 py-1">
+                    <span className="mt-0.5 text-[11px] leading-none" style={{ color: G.bright }}>
+                      ✓
+                    </span>
+                    <span className="text-[12px] text-white/70">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {card.deliverables && (
+            <div className="mt-1 pt-3 border-t border-white/10">
+              <p className="text-[10px] font-bold uppercase tracking-[0.25em] mb-2 text-white/40">
+                Deliverables
+              </p>
+              <ul>
+                {card.deliverables.map((item) => (
+                  <li key={item} className="text-[12px] text-white/60 py-1">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {card.note && <p className="text-[11px] text-white/30 mt-auto pt-4">{card.note}</p>}
+        </div>
+      ))}
+    </div>
+
+    {/* Meta row */}
+    <div className="grid grid-cols-3 gap-4 text-center">
+      <div className="px-4 py-4 rounded-xl" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: '#F5A623' }}>
+          {taxLabel}
+        </p>
+        <p className="text-[12px] text-white/50">Applicable as per client&apos;s country</p>
+      </div>
+      <div className="px-4 py-4 rounded-xl" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: '#F5A623' }}>
+          Booking
+        </p>
+        <p className="text-[12px] text-white/50">50% advance to get started</p>
+      </div>
+      <div className="px-4 py-4 rounded-xl" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: '#F5A623' }}>
+          Delivery
+        </p>
+        <p className="text-[12px] text-white/50">Fast turnaround guaranteed</p>
+      </div>
+    </div>
+  </div>
 );
 
 const ServicesOfferSection: React.FC = () => {
@@ -536,6 +809,16 @@ const ServicesOfferSection: React.FC = () => {
               </div>
             </div>
           </div>
+        )}
+
+        {/* ---------------- TAB: INTERNATIONAL (CAD) ---------------- */}
+        {activeTab === 'cad' && (
+          <IntlPricingGrid cards={internationalCAD} currencyLabel="Canada · CAD" taxLabel="GST / Taxes" />
+        )}
+
+        {/* ---------------- TAB: INTERNATIONAL (USD) ---------------- */}
+        {activeTab === 'usd' && (
+          <IntlPricingGrid cards={internationalUSD} currencyLabel="USA & Global · USD" taxLabel="Taxes" />
         )}
 
         {/* Footnote */}
