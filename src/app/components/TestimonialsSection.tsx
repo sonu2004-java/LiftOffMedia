@@ -19,6 +19,14 @@ const testimonials = [
     quote:
       'Working with Liftoff Media completely elevated our content quality. The production, lighting, and editing were all handled at a very high level. The team understands exactly what modern content needs, and the final output always feels premium and engaging.',
   },
+  {
+    logoText: 'G',
+    clientName: 'Gurchet',
+    flag: '/assets/images/canadaflag.png',
+    flagAlt: 'Canada flag',
+    quote:
+      'Thank you, Liftoff Media! Our urgent video project was completed in just 6½ hours with outstanding quality, professionalism, and communication. Special thanks to Hardeep Singh Bains for the incredible support. Highly recommended—we look forward to working together again!',
+  },
 ];
 
 const TestimonialsSection: React.FC = () => {
@@ -56,7 +64,7 @@ const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* Testimonial cards */}
-        <div className="grid md:grid-cols-2 gap-6 mb-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {testimonials.map((t) => (
             <div
               key={t.clientName}
@@ -67,18 +75,34 @@ const TestimonialsSection: React.FC = () => {
               </p>
               <div className="flex items-center gap-4 pt-8 border-t border-border">
                 <div className="w-14 h-14 overflow-hidden flex-shrink-0 bg-white/5 flex items-center justify-center p-1">
-                  <Image
-                    src={t.logo}
-                    alt={t.logoAlt}
-                    width={56}
-                    height={56}
-                    className="object-contain grayscale"
-                    unoptimized
-                  />
+                  {t.logo ? (
+                    <Image
+                      src={t.logo}
+                      alt={t.logoAlt ?? `${t.clientName} logo`}
+                      width={56}
+                      height={56}
+                      className="object-contain grayscale"
+                      unoptimized
+                    />
+                  ) : (
+                    <span className="text-lg font-bold text-foreground uppercase">
+                      {t.logoText}
+                    </span>
+                  )}
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-foreground uppercase tracking-[0.15em]">
+                  <p className="text-sm font-bold text-foreground uppercase tracking-[0.15em] flex items-center gap-2">
                     {t.clientName}
+                    {t.flag && (
+                      <Image
+                        src={t.flag}
+                        alt={t.flagAlt ?? ''}
+                        width={28}
+                        height={28}
+                        className="object-contain inline-block"
+                        unoptimized
+                      />
+                    )}
                   </p>
                 </div>
               </div>
