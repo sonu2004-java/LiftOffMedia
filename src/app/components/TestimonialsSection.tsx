@@ -25,7 +25,8 @@ const testimonials = [
     flag: '/assets/images/canadaflag.png',
     flagAlt: 'Canada flag',
     quote:
-      'Thank you, Liftoff Media! Our urgent video project was completed in just 6½ hours with outstanding quality, professionalism, and communication. Special thanks to Hardeep Singh Bains for the incredible support. Highly recommended—we look forward to working together again!',
+      'Thank you, Liftoff Media! Our urgent video project was completed in just 6½ hours with outstanding quality, professionalism, and communication. Special thanks to the entire team for their incredible support. Highly recommended—we look forward to working with you again!'
+,
   },
 ];
 
