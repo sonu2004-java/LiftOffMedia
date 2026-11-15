@@ -8,7 +8,7 @@ const team = [
   { name: "Geet Taneja", role: "Creative Strategist", img: "/assets/images/Geet.jpeg" },
   { name: "Harpreet", role: " Operations and Studio Coordinator", img: "/assets/images/Harpreet.jpeg" },
   { name: "Raunak", role: "Chief Host", img: "/assets/images/raunak.jpeg" },
-  { name: "Ravi Raj", role: "3D Artist &  Cinematographer", img: "/assets/images/Ravi.jpeg" },
+ 
   { name: "Lalit", role: "Chief Editor & Cinematographer", img: "/assets/images/Lalit.jpeg" },
   { name: "Hardeep Singh Bains", role: "Director of Brand & Growth", img: "/assets/images/Hardeep.png" },
 ];
