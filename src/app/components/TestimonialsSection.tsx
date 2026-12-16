@@ -28,6 +28,22 @@ const testimonials = [
       'Thank you, Liftoff Media! Our urgent video project was completed in just 6½ hours with outstanding quality, professionalism, and communication. Special thanks to the entire team for their incredible support. Highly recommended—we look forward to working with you again!'
 ,
   },
+  {
+    logoText: 'AU',
+    clientName: 'Amrit Upadhyay',
+    role: 'Social Media Manager',
+    quote:
+      'Had a great experience with Lift Off Media. The studio setup is professional, well-maintained, and equipped with everything needed for high-quality shoots. The team is supportive, responsive, and makes the entire process smooth and hassle-free.\n\nThe overall environment is creative and comfortable, and the quality of the setup really stands out. Definitely a great studio for content creation, brand shoots, and professional productions. Highly recommended!',
+  },
+  {
+    logoText: 'TF',
+    clientName: 'Taroop Faridkot',
+    role: 'The Financial Educator',
+    flag: '/assets/images/canadaflag.png',
+    flagAlt: 'Canada flag',
+    quote:
+      'I’ve been working with Liftoff Media for the past month to help edit my social media posts and create professional visuals for my financial education business. I’ve been very impressed with the quality of their work, creativity, and attention to detail. Their team is responsive, easy to work with, and does a great job turning my ideas into polished, engaging content.\n\nThe visuals and edited posts have helped give my social media a much more professional and consistent look. I would definitely recommend Liftoff Media to any business owner or professional looking to improve their social media presence and branding. Great experience so far, and I look forward to continuing to work with them!',
+  },
 ];
 
 const TestimonialsSection: React.FC = () => {
@@ -69,12 +85,12 @@ const TestimonialsSection: React.FC = () => {
           {testimonials.map((t) => (
             <div
               key={t.clientName}
-              className="testimonial-card opacity-100 bg-card border border-border p-8 md:p-12"
+              className="testimonial-card opacity-100 bg-card border border-border p-8 md:p-12 flex flex-col"
             >
-              <p className="font-display text-xl md:text-2xl font-light italic text-foreground leading-relaxed mb-10">
+              <p className="font-display text-xl md:text-2xl font-light italic text-foreground leading-relaxed mb-10 whitespace-pre-line">
                 &ldquo;{t.quote}&rdquo;
               </p>
-              <div className="flex items-center gap-4 pt-8 border-t border-border">
+              <div className="flex items-center gap-4 mt-auto pt-8 border-t border-border">
                 <div className="w-14 h-14 overflow-hidden flex-shrink-0 bg-white/5 flex items-center justify-center p-1">
                   {t.logo ? (
                     <Image
@@ -105,6 +121,9 @@ const TestimonialsSection: React.FC = () => {
                       />
                     )}
                   </p>
+                  {t.role && (
+                    <p className="text-xs text-muted-foreground mt-1">{t.role}</p>
+                  )}
                 </div>
               </div>
             </div>
