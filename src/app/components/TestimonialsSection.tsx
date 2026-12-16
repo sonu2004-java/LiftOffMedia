@@ -10,7 +10,7 @@ const testimonials = [
     clientName: 'Amrit Upadhyay',
     role: 'Social Media Manager',
     quote:
-      'Had a great experience with Lift Off Media. The studio setup is professional, well-maintained, and equipped with everything needed for high-quality shoots. The team is supportive, responsive, and makes the entire process smooth and hassle-free.\n\nThe overall environment is creative and comfortable, and the quality of the setup really stands out. Definitely a great studio for content creation, brand shoots, and professional productions. Highly recommended!',
+      'Great experience with Lift Off Media. The studio is professional and well-equipped, the team is supportive, and the process is hassle-free. A creative, comfortable space for content and brand shoots. Highly recommended!',
   },
   {
     logo: '/assets/images/PM-1777713645290.PNG',
@@ -26,7 +26,7 @@ const testimonials = [
     flag: '/assets/images/canadaflag.png',
     flagAlt: 'Canada flag',
     quote:
-      'I’ve been working with Liftoff Media for the past month to help edit my social media posts and create professional visuals for my financial education business. I’ve been very impressed with the quality of their work, creativity, and attention to detail. Their team is responsive, easy to work with, and does a great job turning my ideas into polished, engaging content.\n\nThe visuals and edited posts have helped give my social media a much more professional and consistent look. I would definitely recommend Liftoff Media to any business owner or professional looking to improve their social media presence and branding. Great experience so far, and I look forward to continuing to work with them!',
+      'I’ve worked with Liftoff Media for a month on social media edits and visuals for my financial education business. Their quality, creativity and responsiveness are impressive, and my pages look far more professional and consistent. I definitely recommend them!',
   },
   {
     logo: '/assets/images/AD__2_-1777713645486.png',
@@ -140,7 +140,6 @@ const TestimonialsSection: React.FC = () => {
           .testimonial-track {
             animation: testimonial-scroll 50s linear infinite;
           }
-          .testimonial-carousel:hover .testimonial-track,
           .testimonial-carousel:active .testimonial-track {
             animation-play-state: paused;
           }
