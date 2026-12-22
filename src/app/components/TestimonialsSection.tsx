@@ -144,8 +144,8 @@ const TestimonialsSection: React.FC = () => {
             animation-play-state: paused;
           }
           @keyframes testimonial-scroll {
-            from { transform: translateX(-50%); }
-            to { transform: translateX(0); }
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
           }
           @media (prefers-reduced-motion: reduce) {
             .testimonial-carousel { overflow-x: auto; }
