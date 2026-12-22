@@ -54,7 +54,7 @@ const Header: React.FC = () => {
               className="object-contain"
               priority
             />
-            <span className="font-display text-lg tracking-[0.2em] uppercase font-light text-foreground">
+            <span className="md:hidden lg:inline font-display text-lg tracking-[0.2em] uppercase font-light text-foreground">
               Liftoff Media
             </span>
           </div>
