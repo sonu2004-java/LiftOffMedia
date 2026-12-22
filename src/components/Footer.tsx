@@ -29,19 +29,46 @@ const Footer: React.FC = () => {
             href="https://www.instagram.com/liftoffmedia.in/?hl=en"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground transition-colors text-[11px] tracking-[0.3em] uppercase"
+            className="hover:text-foreground transition-colors"
             aria-label="Instagram"
           >
-            IG
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
           </a>
           <a
             href="https://www.youtube.com/@Lift_off_media"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground transition-colors text-[11px] tracking-[0.3em] uppercase"
-            aria-label="Vimeo"
+            className="hover:text-foreground transition-colors"
+            aria-label="YouTube"
           >
-            YT
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58Z" />
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+            </svg>
           </a>
           <span className="text-[11px] tracking-[0.3em] uppercase opacity-40">
             © 2026 LiftOffMedia
