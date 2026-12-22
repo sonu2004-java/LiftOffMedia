@@ -6,19 +6,58 @@ const Footer: React.FC = () => {
   return (
     <footer className="border-t border-border py-16 px-6">
       <div className="max-w-7xl mx-auto">
-        {/* Large wordmark */}
-        <div className="font-display font-light uppercase text-foreground tracking-[0.14em] text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-12 break-words">
-          LiftOffMedia
-        </div>
+        {/* Three columns */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6 items-start text-center md:text-left">
+          {/* Left: brand */}
+          <div>
+            <span className="font-display text-xl tracking-[0.2em] uppercase font-light text-foreground">
+              LiftOffMedia
+            </span>
+          </div>
 
-        {/* Links + socials */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <div className="flex flex-wrap gap-x-8 gap-y-4 text-[12px] font-semibold tracking-[0.25em] uppercase text-muted-foreground">
+          {/* Middle: vertical links */}
+          <nav className="flex flex-col items-center gap-4 text-[12px] font-semibold tracking-[0.25em] uppercase text-muted-foreground">
             <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
             <Link href="/portfolio" className="hover:text-foreground transition-colors">Portfolio</Link>
             <a href="#services" className="hover:text-foreground transition-colors">Services</a>
-            <Link href="/book-now" className="hover:text-foreground transition-colors">Book Now</Link>
+          </nav>
+
+          {/* Right: call to action */}
+          <div className="flex justify-center md:justify-end">
+            <Link
+              href="/book-now"
+              className="border border-foreground text-foreground px-8 py-3 text-[10px] font-bold tracking-[0.3em] uppercase hover:bg-foreground hover:text-background transition-all duration-300"
+            >
+              Book Now
+            </Link>
           </div>
+        </div>
+
+        {/* Bottom bar: address, social icons, copyright */}
+        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-6">
+          <a
+            href="https://maps.app.goo.gl/k4G1yuAVAe4Wunk6A"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-[12px] tracking-[0.1em] text-center md:text-left hover:opacity-80 transition-opacity"
+            style={{ color: '#37C76F' }}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="shrink-0"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            D460 First floor, Ramphal Chowk, Block D, Sector 7 Dwarka, New Delhi, 110077
+          </a>
 
           <div className="flex items-center gap-6">
             <a
@@ -57,37 +96,10 @@ const Footer: React.FC = () => {
                 <polygon fill="#FFFFFF" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
               </svg>
             </a>
+            <span className="text-[11px] tracking-[0.3em] uppercase text-muted-foreground opacity-40 whitespace-nowrap">
+              © 2026 LiftOffMedia
+            </span>
           </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-10 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-          <a
-            href="https://maps.app.goo.gl/k4G1yuAVAe4Wunk6A"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-[12px] tracking-[0.1em] text-center md:text-left hover:opacity-80 transition-opacity"
-            style={{ color: '#37C76F' }}
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="shrink-0"
-            >
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            D460 First floor, Ramphal Chowk, Block D, Sector 7 Dwarka, New Delhi, 110077
-          </a>
-          <span className="text-[11px] tracking-[0.3em] uppercase text-muted-foreground opacity-40 whitespace-nowrap">
-            © 2026 LiftOffMedia
-          </span>
         </div>
       </div>
     </footer>
