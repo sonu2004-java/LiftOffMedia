@@ -1,8 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 
-
-
 const team = [
   { name: "Sonu", role: "Social Media Manager & Research Strategist", img: "/assets/images/Sonu.jpeg" },
   { name: "Geet Taneja", role: "Creative Strategist", img: "/assets/images/Geet.jpeg" },
@@ -73,7 +71,8 @@ export default function TeamCarousel() {
             >
               <img
                 src={member.img}
-                className="w-full h-60 object-cover grayscale hover:grayscale-0 transition"
+                alt={member.name}
+                className="w-full h-60 object-cover object-top grayscale hover:grayscale-0 transition"
               />
 
               <div className="p-4 text-center">
