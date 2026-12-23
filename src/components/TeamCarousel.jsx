@@ -6,11 +6,12 @@ import React, { useEffect, useRef, useState } from "react";
 const team = [
   { name: "Sonu", role: "Social Media Manager & Research Strategist", img: "/assets/images/Sonu.jpeg" },
   { name: "Geet Taneja", role: "Creative Strategist", img: "/assets/images/Geet.jpeg" },
-  { name: "Harpreet", role: " Operations and Studio Coordinator", img: "/assets/images/Harpreet.jpeg" },
+  { name: "Harpreet", role: "Operations and Studio Coordinator", img: "/assets/images/Harpreet.jpeg" },
   { name: "Raunak", role: "Chief Host", img: "/assets/images/raunak.jpeg" },
- 
   { name: "Lalit", role: "Chief Editor & Cinematographer", img: "/assets/images/Lalit.jpeg" },
   { name: "Hardeep Singh Bains", role: "Director of Brand & Growth", img: "/assets/images/Hardeep.png" },
+  { name: "Tushar Gupta", role: "Social Media Manager", img: "/assets/images/Tushar.JPG.jpeg" },
+  { name: "Gaurav Yuvraj", role: "Junior Video Editor", img: "/assets/images/Gaurav.JPG.jpeg" },
 ];
 
 export default function TeamCarousel() {
